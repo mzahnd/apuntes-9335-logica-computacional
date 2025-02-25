@@ -3182,31 +3182,22 @@ $\exists \; v \text{ valuación}/ v(\Gamma) = 1 \text{ y } v(\alpha) = 0$
     \end{gather*}
 \end{teorema}
 
-\nota{\textit{Noni}: ``Es similar a las anteriores, inténten demostrarlo
+\nota{\textit{Noni}: ``Es similar a las anteriores, inténten demostrarlo 
  ustedes. Estos teoremas los tomamos mucho en los finales.''}%
 
 \begin{proof} \phantom{.}
 
     \begin{itemize}
         \item $\implies$) 
-            \begin{enumerate}[%
-                            labelindent=*,
-                            style=multiline,
-                            leftmargin=*,
-                            align=left,
-                            leftmargin=2\parindent,
-                            label=Caso \arabic*)]
-            \item Supongamos $\Gamma$ satisfacible. 
-                
-                Entonces sea $v \text{ valuación}/ 
-                v(\Gamma \cup \{ \alpha \}) = 1$.
+            Sea $v \text{ valuación}/ 
+                v(\Gamma \cup \{ \alpha \}) = 1$
 
                 Quiero ver que $v(\beta)=1$.
 
                 \medskip
                 \begin{align*}
                     v(\Gamma) = 1 ~ &\wedge ~ v(\alpha) = 1 \\
-                    1 &= v(\alpha\to\beta) = \max \{ 1 - 
+                    \text{Como } (\alpha \to \beta) \in C(\Gamma), \; 1 &= v(\alpha\to\beta) = \max \{ 1 - 
                         \overbrace{v(\alpha)}^{=1}, v(\beta) \} 
                     \notamath{Dato: $(\alpha\to\beta)\in C(\Gamma)$} \\
                       &= v(\beta)
@@ -3214,21 +3205,9 @@ $\exists \; v \text{ valuación}/ v(\Gamma) = 1 \text{ y } v(\alpha) = 0$
 
                 \begin{gather*}
                     \therefore ~ v(\beta) = 1
-                \end{gather*}
-            
-            \item Sea $\Gamma$ instatisfacible.
+                \end{gather*} \\
 
-                Luego
-                \begin{align*}
-                    \phantom{\implies}& C(\Gamma) = \mathrm{FORM} \\
-                    \implies& C(\Gamma \cup \{ \alpha \}) = \mathrm{FORM} 
-                    \notamath{$\forall \beta \in \mathrm{FORM}$} \\
-                    \implies& \beta \in C(\Gamma \cup \{ \alpha \})
-                \end{align*}
-        
-        \end{enumerate}
-
-        \item $\impliedby$) 
+        \item $\impliedby$) Sea $v \text{ valuación}/ v(\Gamma)=1$
 
             \begin{enumerate}[%
                             labelindent=*,
@@ -3237,25 +3216,6 @@ $\exists \; v \text{ valuación}/ v(\Gamma) = 1 \text{ y } v(\alpha) = 0$
                             align=left,
                             leftmargin=2\parindent,
                             label=Caso \arabic*)]
-            
-            \item Sea $\Gamma$ instatisfacible
-
-                Luego
-                \begin{align*}
-                    \phantom{\implies}& C(\Gamma) = \mathrm{FORM} \\
-                    \implies& (\alpha \to \beta) \in C(\Gamma)
-                \end{align*}
-
-
-            \item Sea $\Gamma$ satisfacible y sea $v \text{ valuación}/ v(\Gamma)=1$
-
-            \begin{enumerate}[%
-                            labelindent=*,
-                            style=multiline,
-                            leftmargin=*,
-                            align=left,
-                            leftmargin=2\parindent,
-                            label=Caso \alph*)]
                 \item $v(\alpha)=1 \implies v(\Gamma \cup \{ \alpha \})=1$
 
                     Como $\beta \in C(\Gamma \cup \{ \alpha \})$, $v(\beta)=1$
@@ -3278,8 +3238,6 @@ $\exists \; v \text{ valuación}/ v(\Gamma) = 1 \text{ y } v(\alpha) = 0$
                     \begin{gather*}
                         \therefore ~ (\alpha \to \beta) \in C(\Gamma)
                     \end{gather*}
-            \end{enumerate}
-
             \end{enumerate}
     \end{itemize}
 \end{proof}
@@ -3765,6 +3723,8 @@ El absurdo vino de suponer que existe $p_i \in \mathrm{VAR} /
 
 
 \subsection{Teorema de Compacidad}
+
+\nota{\textit{Noni}: ``Entra en la categoría de \textit{``difícil''}, no se suele tomar ''}%
 
 \begin{teorema}{Teorema de Compacidad}{compacidad}
     Sea $\Gamma$ un conjunto.
@@ -4371,7 +4331,7 @@ es una prueba para $(\gamma \to \gamma)$
     \end{itemize}
     
 
-    Sea $\alpha_1, \alpha_2, \dotsc, \alpha_{n+1} = \alpha$.
+    Sea $\alpha_1, \alpha_2, \dotsc, \alpha_{n+1} = \alpha$ una prueba de $\alpha$.
 
     \begin{enumerate}[%
                     labelindent=*,
@@ -4389,8 +4349,8 @@ es una prueba para $(\gamma \to \gamma)$
 
             Notemos que vamos a tener lo siguiente:
             \begin{gather*}
-                \alpha_1, \alpha_2, \dotsc, \alpha_i \text{ es una prueba}\\
-                \alpha_1, \alpha_2, \dotsc, \alpha_j \text{ es una prueba}
+                \alpha_1, \alpha_2, \dotsc, \alpha_i \text{ es una prueba de } \alpha_i\\
+                \alpha_1, \alpha_2, \dotsc, \alpha_j \text{ es una prueba de } \alpha_j
             \end{gather*}
 
             Esto es cierto pues, como 
@@ -4843,7 +4803,7 @@ $\implies$ tienen que hacer una prueba.
 \end{definicion}
 
 \bigskip
-\textit{Observación:}
+\textit{Proposición:}
 \nota{Su contrarrecíproco es: 
 ``Si $\Gamma$ es inconsistente $\Rightarrow$ $\Gamma$ es insatisfacible.''}%
 Si $\Gamma$ es satisfacible $\implies \Gamma$ es consistente.
@@ -4936,7 +4896,7 @@ existe un maximal consistente que lo contiene.
         \item $\# \mathrm{FORM} = \aleph_0$ \nota{Ejercicio: probarlo.}%
             \begin{gather*}
                 \implies \exists \; F: \mathbb{N}\to \mathrm{FORM} / 
-                F(n) = \varphi_n
+                F(n) = $\varphi_n$ biyectiva
                 \notamath{$\mathrm{FORM}=\{\varphi_n / n \in \mathbb{N}\}$
                 $=$ $\{ \varphi_0, \varphi_1, \dots\}$}
             \end{gather*}
@@ -5059,7 +5019,7 @@ existe un maximal consistente que lo contiene.
             ¡Absurdo! Pues en el item anterior (2) probamos que todos los 
             $\Gamma_M$ son consistentes.
 
-        \item $\Gamma'$ es maximal.
+        \item $\Gamma'$ es maximal consistente.
 
             Supongo que 
             $\exists \varphi \in \mathrm{FORM} / \varphi \notin \Gamma'$.
