@@ -762,7 +762,7 @@ Si $n=0$
                 f(\overrightarrow{x}, 0) \\
                 g &= \underbrace{f}_{\substack{\text{RP}\\ \text{(Dato)}}}
                 \circ \;
-                \big(\underbrace{\Pi_1 \times \dots \times \Pi_n \times \circ 
+                \big(\underbrace{\Pi_1 \times \dots \times \Pi_n \times  
                 \mathrm{CERO} \circ \Pi_1}_{\text{Iniciales}} \big)
             \end{align*}
 
@@ -770,7 +770,7 @@ Si $n=0$
 
             Luego, $h$:
             \begin{align*}
-                h: \mathbb{N}^{n+1} \to \mathbb{N} / h(\overrightarrow{x},y,z)
+                h: \mathbb{N}^{n+2} \to \mathbb{N} / h(\overrightarrow{x},y,z)
                 &= z + f(\overrightarrow{x},y+1) \\
                 &= \mathrm{SUMA}(f(\overrightarrow{x}, \mathrm{SUC}(y)), z) \\
             \end{align*}
@@ -804,11 +804,11 @@ Si $n=0$
             \end{align*}
 
             Defino $H: \mathbb{N}^2 \to \mathbb{N} / H(u,w) 
-            = \overbrace{w + f(w+1)}^{\substack{\mathrm{SUMA}(\Pi_2(u,w),
-            f(\mathrm{SUC}(\Pi_2 (w))))}}$
+            = \overbrace{w + f(u+1)}^{\substack{\mathrm{SUMA}(\Pi_2(u,w),
+            f(\mathrm{SUC}(\Pi_1 (w))))}}$
             \begin{gather*}
                 H = \mathrm{SUMA} \circ \, \Big(
-                \Pi_2 \times (f \circ ( \mathrm{SUC} \circ \Pi_2 ) )
+                \Pi_2 \times (f \circ ( \mathrm{SUC} \circ \Pi_1 ) )
                 \Big)
             \end{gather*}
 
